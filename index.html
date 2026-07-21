@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CIS API Proxy</title>
+    <style>body { font-family: sans-serif; text-align: center; padding: 50px; }</style>
+</head>
+<body>
+    <h1>API CIS Community</h1>
+    <p>Gunakan endpoint berikut untuk akses:</p>
+    <code id="endpoint">...</code>
+    
+    <script>
+        // Script ini akan otomatis mengarahkan user ke link asli InfinityFree
+        // Tapi kita bungkus biar terlihat seperti domain kita sendiri
+        
+        const params = new URLSearchParams(window.location.search);
+        const originalUrl = 'https://cis-comunity.gamer.gd/api/random.php';
+        
+        // Kalau user buka /?key=...&folder=..., kita redirect ke InfinityFree
+        if (params.has('key')) {
+            window.location.href = `${originalUrl}?${params.toString()}`;
+        } else {
+            document.getElementById('endpoint').innerText = 
+                window.location.origin + '/?key=KODE_LO&folder=kategori1';
+        }
+    </script>
+</body>
+</html>
