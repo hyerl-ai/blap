@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://cis-comunity.gamer.gd/api/:path*"
+    }
+  ]
+}
